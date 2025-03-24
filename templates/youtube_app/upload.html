@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto;">
+    <h2>Upload Video</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Video Title" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px;">
+        <input type="file" name="video_file" accept="video/*" style="width: 100%; margin: 10px 0;">
+        <button type="submit" style="width: 100%; background: #f00; color: white; padding: 10px; border: none; border-radius: 4px;">Upload</button>
+    </form>
+</div>
+{% endblock %}

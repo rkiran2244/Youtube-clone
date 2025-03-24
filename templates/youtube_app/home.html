@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Videos</h2>
+<div class="video-grid">
+    {% for video in videos %}
+        <div class="video-card">
+            <a href="{% url 'video_detail' video.id %}">
+                <img src="https://via.placeholder.com/300x180?text={{ video.title }}" alt="{{ video.title }}">
+                <p>{{ video.title }}</p>
+                <p>by {{ video.uploader.username }} • {{ video.upload_date|date:"M d, Y" }}</p>
+            </a>
+            {% if video.uploader.channel %}
+                <p>{{ video.uploader.channel.name }} •
+                    <a href="{% url 'subscribe' video.uploader.channel.id %}">
+                        {% if request.user in video.uploader.channel.subscribers.all %}Unsubscribe{% else %}Subscribe{% endif %}
+                    </a> ({{ video.uploader.channel.subscribers.count }})
+                </p>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
